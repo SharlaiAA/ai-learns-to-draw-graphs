@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './App.css';
 
 function App() {
+    const [func, setFunc] = useState('sin(x)');
     const [numNeurons, setNumNeurons] = useState(10);
     const [numEpochs, setNumEpochs] = useState(100);
     const [learningRate, setLearningRate] = useState(0.01);
@@ -16,7 +17,7 @@ function App() {
         setImageUrl(null);
 
         try {
-            const url = `http://localhost:5000/${numNeurons}/${numEpochs}/${learningRate}`;
+            const url = `http://localhost:5000/${func}/${numNeurons}/${numEpochs}/${learningRate}`;
             console.log('Запрос к:', url);
             
             const response = await fetch(url);
@@ -45,6 +46,20 @@ function App() {
 
             <div className="container">
                 <form onSubmit={handleSubmit} className="form">
+                  
+                    <div className="form-group">
+                        <label htmlFor="func">Аппроксимируемая функция</label>
+                        <input
+                            type="text"
+                            id="fun "
+                            value={func}
+                            onChange={(e) => setFunc(e.target.value || 'sin(x)')}
+                            required
+                        />
+                        <small>Например, синус, косинус или параболу</small>
+                    </div>
+
+
                     <div className="form-group">
                         <label htmlFor="numNeurons">Количество нейронов в скрытом слое</label>
                         <input

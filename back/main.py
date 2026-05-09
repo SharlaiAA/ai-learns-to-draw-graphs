@@ -14,9 +14,9 @@ app.add_middleware(
     allow_headers=['*']
 )
 
-@app.get('/{num_neurons}/{num_epochs}/{learning_rate}')
-async def main(num_neurons : int, num_epochs : int, learning_rate : float):
-    return Response(content=train_and_draw(num_neurons, num_epochs, learning_rate), media_type='image/png')
+@app.get('/{function}/{num_neurons}/{num_epochs}/{learning_rate}')
+async def main(function : str, num_neurons : int, num_epochs : int, learning_rate : float):
+    return Response(content=train_and_draw(function, num_neurons, num_epochs, learning_rate), media_type='image/png')
 
 
 
