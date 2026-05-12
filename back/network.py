@@ -74,11 +74,11 @@ def train_and_draw(function: str, n_neurons: int, n_epochs: int, lr: float) -> b
     
     y_pred = layer.forward(x_test.reshape(-1, 1))
     
-    # График
+    # график
     plt.plot(x_test, func(x_test), 'b-', label=f'Истинная: {function}', linewidth=2, alpha=0.5)
     plt.plot(x_test, y_pred, 'r-', label='Предсказание сети', linewidth=2)
     plt.xlabel('x')
-    plt.ylabel('function(x)')
+    plt.ylabel(function)
     plt.legend(fontsize=8)
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
